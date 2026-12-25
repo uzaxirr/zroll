@@ -50,7 +50,7 @@ export default function PayrollSuccessPage() {
             <span className="text-sm text-gray-400">Transaction ID</span>
             {run.tx_id ? (
               <a
-                href={`https://testnet.cipherscan.app/tx/${run.tx_id}`}
+                href={`https://testnet.zecblock.com/tx/${run.tx_id}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-green font-mono hover:underline break-all text-right max-w-[70%]"

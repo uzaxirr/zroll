@@ -22,14 +22,14 @@ function TxConfirmation({ txId }: { txId: string }) {
 
   if (loading || !data) return <span className="text-xs text-muted">Loading...</span>;
   if (data.confirmations === null) return (
-    <a href={`https://testnet.cipherscan.app/tx/${txId}`} target="_blank" rel="noopener noreferrer" className="text-green text-sm font-medium hover:underline">
+    <a href={`https://testnet.zecblock.com/tx/${txId}`} target="_blank" rel="noopener noreferrer" className="text-green text-sm font-medium hover:underline">
       Verify
     </a>
   );
 
   return (
     <div className="flex items-center gap-2">
-      <a href={`https://testnet.cipherscan.app/tx/${txId}`} target="_blank" rel="noopener noreferrer" className="text-green text-sm font-medium hover:underline">
+      <a href={`https://testnet.zecblock.com/tx/${txId}`} target="_blank" rel="noopener noreferrer" className="text-green text-sm font-medium hover:underline">
         Verify
       </a>
       <span className={`text-xs font-tabular ${data.confirmations >= 10 ? "text-green-700" : data.confirmations >= 1 ? "text-amber-600" : "text-muted"}`}>
@@ -108,7 +108,7 @@ export default function PortalPage() {
             </p>
             {stats.test_tx_id && (
               <a
-                href={`https://testnet.cipherscan.app/tx/${stats.test_tx_id}`}
+                href={`https://testnet.zecblock.com/tx/${stats.test_tx_id}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs text-green hover:underline mt-1 inline-block"

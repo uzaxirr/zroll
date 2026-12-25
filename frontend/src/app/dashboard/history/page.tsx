@@ -78,7 +78,7 @@ function PayrollTxRow({ tx }: { tx: ChainTransaction }) {
           )}
           <p className="text-xs text-muted mt-2 font-mono flex items-center gap-1">
             <a
-              href={`https://testnet.cipherscan.app/tx/${tx.tx_id}`}
+              href={`https://testnet.zecblock.com/tx/${tx.tx_id}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-green transition-colors flex items-center gap-1"
@@ -113,7 +113,7 @@ function OtherTxRow({ tx }: { tx: ChainTransaction }) {
           </div>
           <p className="text-xs text-muted mt-1 font-mono flex items-center gap-1">
             <a
-              href={`https://testnet.cipherscan.app/tx/${tx.tx_id}`}
+              href={`https://testnet.zecblock.com/tx/${tx.tx_id}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-green transition-colors flex items-center gap-1"
