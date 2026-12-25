@@ -106,7 +106,7 @@ async def contributor_viewing_key(
     }
 
 
-CIPHERSCAN_API = "https://api.testnet.cipherscan.app/api"
+ZECBLOCK_API = "https://api.testnet.zecblock.com/v1"
 
 
 @router.get("/tx-status/{tx_id}")
@@ -116,15 +116,17 @@ async def contributor_tx_status(
 ):
     async with httpx.AsyncClient(timeout=10.0) as client:
         try:
-            resp = await client.get(f"{CIPHERSCAN_API}/tx/{tx_id}")
+            resp = await client.get(f"{ZECBLOCK_API}/transactions/{tx_id}")
             resp.raise_for_status()
-            data = resp.json()
+            data = resp.json()["data"]
+            confirmations = data.get("confirmations") or 0
+            block_height = data.get("blockHeight")
             return {
                 "tx_id": tx_id,
-                "confirmations": data.get("confirmations", 0),
-                "block_height": data.get("block_height"),
-                "timestamp": data.get("timestamp"),
-                "confirmed": data.get("confirmations", 0) >= 1,
+                "confirmations": confirmations,
+                "block_height": int(block_height) if block_height is not None else None,
+                "timestamp": data.get("blockTime"),
+                "confirmed": confirmations >= 1,
             }
         except Exception:
             return {
